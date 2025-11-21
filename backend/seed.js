@@ -3,7 +3,7 @@ const dotenv = require('dotenv');
 const User = require('./models/User');
 const Product = require('./models/Product');
 
-dotenv.config();
+dotenv.config({ path: '../.env' });
 
 const seedData = async () => {
   try {
