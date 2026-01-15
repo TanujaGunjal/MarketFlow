@@ -1,36 +1,44 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import api from '../services/api';
 import ProductCard from '../components/ProductCard';
 
 const Products = () => {
+  const location = useLocation();
+
+  // Initialize filters from URL parameters
+  const getInitialFilters = () => {
+    const urlParams = new URLSearchParams(location.search);
+    return {
+      search: urlParams.get('search') || '',
+      category: urlParams.get('category') || '',
+      minPrice: urlParams.get('minPrice') || '',
+      maxPrice: urlParams.get('maxPrice') || '',
+      sort: urlParams.get('sort') || 'createdAt',
+      order: urlParams.get('order') || 'desc',
+    };
+  };
+
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [filters, setFilters] = useState({
-    search: '',
-    category: '',
-    minPrice: '',
-    maxPrice: '',
-    sort: 'createdAt',
-    order: 'desc',
-  });
+  const [filters, setFilters] = useState(getInitialFilters());
   const [pagination, setPagination] = useState({
     page: 1,
     pages: 1,
     total: 0,
   });
 
-  const categories = [
-    'Electronics',
-    'Clothing',
-    'Books',
-    'Home & Garden',
-    'Sports',
-    'Toys',
-    'Beauty',
-    'Food',
-    'Automotive',
-    'Other',
-  ];
+ const categories = [
+  'Electronics',
+  'Clothing',
+  'Sports',
+  'Home & Furniture',
+  'Hand Bags',
+  'Accessories',
+  'Books',
+  'Food',
+  'Other'
+];
 
   useEffect(() => {
     loadProducts();

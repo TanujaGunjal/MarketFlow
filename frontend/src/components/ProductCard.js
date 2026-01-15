@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { FaStar, FaStarHalfAlt, FaRegStar } from 'react-icons/fa';
+import './ProductCard.css';
 
 const ProductCard = ({ product }) => {
   const renderStars = (rating) => {
@@ -28,31 +29,30 @@ const ProductCard = ({ product }) => {
     ? product.thumbnail
     : `http://localhost:5000/${product.thumbnail}`;
 
-  return (
-    <Link to={`/products/${product._id}`} className="product-card">
+ return (
+  <Link to={`/products/${product._id}`} className="product-card">
+    
+    <div className="product-image-wrapper">
       <img
         src={imageUrl}
         alt={product.name}
-        className="product-image"
         onError={(e) => {
-          e.target.src = 'https://via.placeholder.com/250x250/4F46E5/ffffff?text=Product';
+          e.target.src =
+            'https://via.placeholder.com/400x400/4F46E5/ffffff?text=Product';
         }}
       />
-      <div className="product-info">
-        <h3 className="product-title">{product.name}</h3>
-        <div className="product-rating">
-          {renderStars(product.rating)}
-          <span>({product.numReviews})</span>
-        </div>
-        <p className="product-price">${product.price.toFixed(2)}</p>
-        {product.stock > 0 ? (
-          <span className="badge badge-success">In Stock</span>
-        ) : (
-          <span className="badge badge-danger">Out of Stock</span>
-        )}
-      </div>
-    </Link>
-  );
+    </div>
+
+    <div className="product-content">
+      <h3>{product.name}</h3>
+      <p className="price">${product.price.toFixed(2)}</p>
+
+      <button className="view-btn">View Product</button>
+    </div>
+
+  </Link>
+);
+
 };
 
 export default ProductCard;

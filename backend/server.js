@@ -47,7 +47,7 @@ app.use('/api/payments', payments);
 // Welcome route
 app.get('/', (req, res) => {
   res.json({
-    message: 'Welcome to MarketFlow API',
+    message: 'Welcome to BuyEasy API',
     version: '1.0.0',
     endpoints: {
       auth: '/api/auth',
@@ -69,7 +69,7 @@ const PORT = process.env.PORT || 5000;
 const server = app.listen(PORT, () => {
   console.log(`
   ╔═══════════════════════════════════════════╗
-  ║     MarketFlow API Server Running         ║
+  ║    BuyEasy API Server Running         ║
   ║                                           ║
   ║  Environment: ${process.env.NODE_ENV || 'development'}                     ║
   ║  Port: ${PORT}                               ║

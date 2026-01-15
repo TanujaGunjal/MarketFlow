@@ -58,7 +58,7 @@ const Register = () => {
             <div className="text-center mb-2">
               <FaUserPlus size={48} color="#4F46E5" />
               <h2>Create Account</h2>
-              <p>Join MarketFlow today and start shopping</p>
+              <p>Join BuyEasy today and start shopping</p>
             </div>
 
             {error && <div className="alert alert-danger">{error}</div>}

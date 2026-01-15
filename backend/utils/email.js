@@ -51,7 +51,7 @@ const orderConfirmationEmail = (order, user) => {
           <p>We'll send you another email when your order ships.</p>
         </div>
         <div class="footer">
-          <p>© 2024 MarketFlow. All rights reserved.</p>
+          <p>© 2024 BuyEEasy. All rights reserved.</p>
         </div>
       </div>
     </body>

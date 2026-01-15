@@ -1,98 +1,125 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FaArrowRight, FaShippingFast, FaLock, FaHeadset } from 'react-icons/fa';
+import { FaTruck, FaLock, FaStar ,FaHeadset } from 'react-icons/fa';
 import api from '../services/api';
 import ProductCard from '../components/ProductCard';
+import './Home.css';
 
 const Home = () => {
-  const [featuredProducts, setFeaturedProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [products, setProducts] = useState([]);
+  const latestProducts = products.slice(0, 8); // only 8 products
 
   useEffect(() => {
-    loadFeaturedProducts();
+    loadProducts();
   }, []);
 
-  const loadFeaturedProducts = async () => {
+  const loadProducts = async () => {
     try {
-      const response = await api.get('/products?featured=true&limit=4');
-      setFeaturedProducts(response.data.data);
-    } catch (error) {
-      console.error('Error loading products:', error);
-    } finally {
-      setLoading(false);
+      const res = await api.get('/products?limit=6');
+      setProducts(res.data.data);
+    } catch (err) {
+      console.log(err);
     }
   };
 
   return (
-    <div className="home-page">
-      {/* Hero Section */}
-      <section className="hero">
-        <div className="container">
-          <h1>Welcome to MarketFlow</h1>
-          <p>Discover amazing products at unbeatable prices</p>
-          <Link to="/products" className="btn btn-primary">
-            Shop Now <FaArrowRight />
-          </Link>
-        </div>
-      </section>
+    <>
+      {/* ================= HERO SECTION ================= */}
+      <section className="hero-section">
+        <div className="hero-card">
 
-      {/* Features Section */}
-      <section className="py-3">
-        <div className="container">
-          <div className="grid grid-3">
-            <div className="card text-center">
-              <FaShippingFast size={48} color="#4F46E5" />
-              <h3 className="mt-1">Fast Shipping</h3>
-              <p>Free shipping on orders over $50</p>
-            </div>
-            <div className="card text-center">
-              <FaLock size={48} color="#4F46E5" />
-              <h3 className="mt-1">Secure Payment</h3>
-              <p>100% secure payment processing</p>
-            </div>
-            <div className="card text-center">
-              <FaHeadset size={48} color="#4F46E5" />
-              <h3 className="mt-1">24/7 Support</h3>
-              <p>We're here to help anytime</p>
-            </div>
+          {/* LEFT TEXT */}
+          <div className="hero-left">
+            <h1>
+              Elevate Your <br />
+              Shopping Experience
+            </h1>
+
+            <Link to="/products" className="hero-btn">
+              Shop Now
+            </Link>
+          </div>
+
+          {/* RIGHT IMAGE */}
+          <div className="hero-right">
+            <img src="/hero-bg.png" alt="Shopping Experience" />
           </div>
         </div>
-      </section>
 
-      {/* Featured Products */}
-      <section className="py-3">
-        <div className="container">
-          <h2 className="text-center mb-2">Featured Products</h2>
-          {loading ? (
-            <div className="loading">Loading products...</div>
-          ) : (
-            <>
-              <div className="grid grid-4">
-                {featuredProducts.map((product) => (
-                  <ProductCard key={product._id} product={product} />
-                ))}
-              </div>
-              <div className="text-center mt-2">
-                <Link to="/products" className="btn btn-primary">
-                  View All Products <FaArrowRight />
-                </Link>
-              </div>
-            </>
-          )}
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="hero" style={{ padding: '60px 20px' }}>
-        <div className="container">
-          <h2>Start Shopping Today!</h2>
-          <p>Join thousands of satisfied customers</p>
-          <Link to="/register" className="btn btn-secondary">
-            Create Account
-          </Link>
-        </div>
-      </section>
+{/* ===== TOP SERVICE STRIP ===== */}
+<div className="service-strip">
+  <div className="service-item">
+    <FaTruck className="service-icon" />
+    <div>
+      <p className="service-title">Free Shipping</p>
+      <span className="service-subtitle">On all orders above ₹499</span>
     </div>
+  </div>
+
+  <div className="service-item">
+    <FaLock className="service-icon" />
+    <div>
+      <p className="service-title">Secure Payment</p>
+      <span className="service-subtitle">100% secure payment</span>
+    </div>
+  </div>
+
+  <div className="service-item">
+    <FaStar className="service-icon" />
+    <div>
+      <p className="service-title">100% Money Back</p>
+      <span className="service-subtitle">Easy return policy</span>
+    </div>
+  </div>
+
+  <div className="service-item">
+    <FaHeadset className="service-icon" />
+    <div>
+      <p className="service-title">Online Support</p>
+      <span className="service-subtitle">24/7 customer support</span>
+    </div>
+  </div>
+</div>
+
+
+      </section>
+
+      
+
+      {/* ================= CATEGORIES ================= */}
+      <section className="category-section">
+        <div className="section-header">
+          <h2>Popular Top Categories</h2>
+          <Link to="/products">View all →</Link>
+        </div>
+
+        <div className="category-grid">
+          {[
+            { name: 'Electronics', img: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8' },
+            { name: 'Home & Furniture', img: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85' },
+            { name: 'Books', img: 'https://images.unsplash.com/photo-1512820790803-83ca734da794' },
+            { name: 'Hand Bags', img: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3' },
+            { name: 'Accessories', img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30' }
+          ].map((cat, i) => (
+            <Link key={i} to={`/products?category=${encodeURIComponent(cat.name)}`} className="category-card">
+              <img src={cat.img} alt={cat.name} />
+              <p>{cat.name}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* ================= PRODUCTS ================= */}
+      <section className="products-section">
+        <h2>Latest Products</h2>
+
+        <div className="products-grid">
+          {products.map(product => (
+            <ProductCard key={product._id} product={product} />
+          ))}
+        </div>
+      </section>
+    </>
   );
 };
 

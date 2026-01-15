@@ -21,22 +21,24 @@ const ProductSchema = new mongoose.Schema({
     type: Number,
     default: 0,
   },
-  category: {
-    type: String,
-    required: [true, 'Please add a category'],
-    enum: [
-      'Electronics',
-      'Clothing',
-      'Books',
-      'Home & Garden',
-      'Sports',
-      'Toys',
-      'Beauty',
-      'Food',
-      'Automotive',
-      'Other',
-    ],
-  },
+category: {
+  type: String,
+  enum: [
+    'Electronics',
+    'Clothing',
+    'Sports',
+    'Home & Furniture',
+    'Home & Garden',
+    'Accessories',
+    'Books',
+    'Food',
+    'Hand Bags',
+    'Other'
+  ],
+  required: true,
+},
+
+
   brand: {
     type: String,
     required: [true, 'Please add a brand'],

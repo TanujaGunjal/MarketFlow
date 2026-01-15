@@ -40,7 +40,7 @@ const Login = () => {
           <div className="card auth-card">
             <div className="text-center mb-2">
               <FaSignInAlt size={48} color="#4F46E5" />
-              <h2>Login to MarketFlow</h2>
+              <h2>Login to BuyEasy</h2>
               <p>Enter your credentials to access your account</p>
             </div>
 

@@ -7,7 +7,7 @@ const Footer = () => {
     <footer className="footer">
       <div className="footer-container">
         <div className="footer-section">
-          <h3>About MarketFlow</h3>
+          <h3>About BuyEasy</h3>
           <p>
             Your trusted e-commerce platform for quality products. We deliver
             excellence in every order.
@@ -51,7 +51,7 @@ const Footer = () => {
         <div className="footer-section">
           <h3>Contact Us</h3>
           <ul>
-            <li>Email: support@marketflow.com</li>
+            <li>Email: support@BuyEasy.com</li>
             <li>Phone: +1 (555) 123-4567</li>
             <li>Address: 123 Commerce St, City, State 12345</li>
           </ul>
@@ -59,7 +59,7 @@ const Footer = () => {
       </div>
       
       <div className="footer-bottom">
-        <p>&copy; {new Date().getFullYear()} MarketFlow. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} BuyEasy. All rights reserved.</p>
       </div>
     </footer>
   );

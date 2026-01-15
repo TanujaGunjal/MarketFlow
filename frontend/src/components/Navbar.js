@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FaShoppingCart, FaUser, FaStore, FaSignInAlt, FaUserPlus } from 'react-icons/fa';
+import { FaShoppingCart, FaUser, FaStore } from 'react-icons/fa';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import './navbar.css';
 
 const Navbar = () => {
   const { isAuthenticated, user, logout, isAdmin } = useAuth();
@@ -11,66 +12,67 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="navbar-container">
+
+        {/* LOGO */}
         <Link to="/" className="navbar-logo">
-          <FaStore size={28} />
-          MarketFlow
+          <FaStore size={22} />
+          BuyEasy
         </Link>
+
+        {/* MENU */}
         <ul className="navbar-menu">
           <li>
-            <Link to="/products" className="navbar-link">
-              Products
-            </Link>
+            <Link to="/">Home</Link>
           </li>
+
           <li>
-            <Link to="/cart" className="navbar-link">
-              <FaShoppingCart size={20} />
-              Cart
-              {cart.totalItems > 0 && (
+            <Link to="/products">Products</Link>
+          </li>
+
+          {/* CART */}
+          <li className="cart-link">
+            <Link to="/cart">
+              <FaShoppingCart />
+              <span style={{ marginLeft: '6px' }}>Cart</span>
+
+              {cart?.totalItems > 0 && (
                 <span className="cart-badge">{cart.totalItems}</span>
               )}
             </Link>
           </li>
+
+          {/* AUTHENTICATED USER */}
           {isAuthenticated ? (
             <>
+              <li>
+                <Link to="/orders">Orders</Link>
+              </li>
+
               {isAdmin && (
                 <li>
-                  <Link to="/admin" className="navbar-link">
-                    Admin
-                  </Link>
+                  <Link to="/admin">Admin</Link>
                 </li>
               )}
-              <li>
-                <Link to="/orders" className="navbar-link">
-                  Orders
-                </Link>
+
+              <li className="user">
+                <FaUser />
+                <span>{user?.name || 'User'}</span>
               </li>
+
               <li>
-                <Link to="/profile" className="navbar-link">
-                  <FaUser size={18} />
-                  {user?.name}
-                </Link>
-              </li>
-              <li>
-                <button onClick={logout} className="btn btn-primary btn-sm">
+                <button onClick={logout} className="logout-btn">
                   Logout
                 </button>
               </li>
             </>
           ) : (
-            <>
-              <li>
-                <Link to="/login" className="navbar-link">
-                  <FaSignInAlt size={18} />
-                  Login
-                </Link>
-              </li>
-              <li>
-                <Link to="/register" className="btn btn-primary btn-sm">
-                  <FaUserPlus size={18} />
-                  Register
-                </Link>
-              </li>
-            </>
+            /* NOT LOGGED IN */
+            <li>
+              <Link to="/login">
+                <FaUser />
+                <span style={{ marginLeft: '6px' }}>Login</span>
+              </Link>
+            </li>
           )}
         </ul>
       </div>
